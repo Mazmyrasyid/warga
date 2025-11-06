@@ -1,15 +1,21 @@
-from django.shortcuts import render
 from django.views.generic import ListView, DetailView
-from .models import Warga
+from .models import Warga, Pengaduan
 
-# Menampilkan daftar warga
+
 class WargaListView(ListView):
     model = Warga
-    template_name = 'warga/daftar_warga.html'  # Template untuk daftar warga
-    context_object_name = 'daftar_warga'       # Nama variabel yang digunakan di template
+    template_name = 'warga/daftar_warga.html'
+    context_object_name = 'daftar_warga'
 
-# Menampilkan detail warga
+
 class WargaDetailView(DetailView):
     model = Warga
-    template_name = 'warga/warga_detail.html'  # Template untuk halaman detail warga
-    context_object_name = 'warga'              # Nama variabel untuk objek tunggal di template
+    template_name = 'warga/warga_detail.html'
+    context_object_name = 'warga'
+
+
+# ✅ View baru untuk menampilkan semua pengaduan
+class PengaduanListView(ListView):
+    model = Pengaduan
+    template_name = 'warga/pengaduan_list.html'
+    context_object_name = 'daftar_pengaduan'
